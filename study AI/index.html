@@ -1,0 +1,2730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Study AI</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#172033;
+}
+
+.header{
+    height:70px;
+    background:linear-gradient(135deg,#4f46e5,#7c3aed);
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 30px;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.avatar{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:white;
+    color:#4f46e5;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+}
+
+.sidebar{
+    position:fixed;
+    top:70px;
+    left:0;
+    bottom:0;
+    width:230px;
+    background:#111827;
+    padding:20px 14px;
+}
+
+.nav{
+    width:100%;
+    border:none;
+    background:transparent;
+    color:#d1d5db;
+    padding:14px;
+    border-radius:10px;
+    text-align:left;
+    margin-bottom:7px;
+    font-size:14px;
+    cursor:pointer;
+}
+
+.nav:hover,
+.nav.active{
+    background:#4f46e5;
+    color:white;
+}
+
+.main{
+    margin-left:230px;
+    padding:30px;
+}
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+.title{
+    font-size:30px;
+    margin-bottom:8px;
+}
+
+.subtitle{
+    color:#6b7280;
+    margin-bottom:25px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:18px;
+}
+
+.card,
+.section{
+    background:white;
+    border-radius:16px;
+    padding:22px;
+    box-shadow:0 5px 20px rgba(0,0,0,.06);
+}
+
+.section{
+    margin-top:20px;
+}
+
+.card-title{
+    color:#6b7280;
+    font-size:13px;
+    margin-bottom:10px;
+}
+
+.value{
+    font-size:27px;
+    font-weight:bold;
+}
+
+.small{
+    color:#6b7280;
+    font-size:12px;
+    margin-top:6px;
+}
+
+.section-title{
+    font-size:20px;
+    font-weight:bold;
+    margin-bottom:18px;
+}
+
+.btn{
+    border:none;
+    background:#4f46e5;
+    color:white;
+    padding:11px 17px;
+    border-radius:9px;
+    margin:5px;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#4338ca;
+}
+
+.green{
+    background:#059669;
+}
+
+.orange{
+    background:#ea580c;
+}
+
+.gray{
+    background:#e5e7eb;
+    color:#111827;
+}
+
+input[type=file],
+select,
+textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:9px;
+    margin:8px 0 15px;
+}
+
+textarea{
+    min-height:160px;
+}
+
+.material{
+    border:1px solid #e5e7eb;
+    border-radius:12px;
+    padding:16px;
+    margin-bottom:10px;
+    cursor:pointer;
+}
+
+.material:hover{
+    background:#f5f3ff;
+    border-color:#6366f1;
+}
+
+.material-name{
+    font-weight:bold;
+}
+
+.material-date{
+    color:#6b7280;
+    font-size:12px;
+    margin-top:5px;
+}
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+
+.feature{
+    background:#f8f9ff;
+    padding:18px;
+    border-radius:12px;
+}
+
+.feature-icon{
+    font-size:28px;
+    margin-bottom:8px;
+}
+
+.feature h3{
+    margin-bottom:8px;
+}
+
+.feature p{
+    color:#6b7280;
+    font-size:13px;
+    line-height:1.6;
+}
+
+.output{
+    display:none;
+    background:#f8fafc;
+    border:1px solid #e5e7eb;
+    border-radius:12px;
+    padding:20px;
+    margin-top:15px;
+    line-height:1.7;
+    white-space:pre-wrap;
+}
+
+.diagram{
+    display:none;
+    background:white;
+    border:1px solid #ddd;
+    border-radius:14px;
+    padding:25px;
+    margin-top:15px;
+    overflow:auto;
+}
+
+.progress{
+    height:9px;
+    background:#e5e7eb;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.fill{
+    height:100%;
+    background:#4f46e5;
+}
+
+.subject{
+    margin-bottom:20px;
+}
+
+.subject-top{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:7px;
+    font-size:13px;
+}
+
+.activity{
+    height:220px;
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.day{
+    height:100%;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    align-items:center;
+    gap:7px;
+}
+
+.bar-area{
+    height:160px;
+    display:flex;
+    align-items:flex-end;
+}
+
+.bar{
+    width:28px;
+    background:#6366f1;
+    border-radius:8px 8px 3px 3px;
+}
+
+.day-name,
+.day-time{
+    font-size:10px;
+    color:#6b7280;
+}
+
+.insights{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+
+.insight{
+    background:#f8f9ff;
+    padding:18px;
+    border-radius:12px;
+}
+
+.insight h3{
+    margin-bottom:8px;
+}
+
+.insight p{
+    color:#6b7280;
+    font-size:13px;
+    line-height:1.6;
+}
+
+.loading{
+    display:none;
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#111827;
+    color:white;
+    padding:14px 20px;
+    border-radius:10px;
+    z-index:999;
+}
+
+.quiz-question{
+    border:1px solid #e5e7eb;
+    padding:20px;
+    border-radius:12px;
+    margin-top:15px;
+}
+
+.option{
+    display:block;
+    background:#f8fafc;
+    padding:10px;
+    border-radius:8px;
+    margin-top:7px;
+}
+
+.score{
+    margin-top:20px;
+    padding:20px;
+    background:#eef2ff;
+    border-radius:12px;
+    font-weight:bold;
+    font-size:20px;
+}
+
+@media(max-width:800px){
+
+    .sidebar{
+        width:180px;
+    }
+
+    .main{
+        margin-left:180px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+<div class="logo">
+🧠 Study AI
+</div>
+
+<div class="profile">
+<span>Student</span>
+<div class="avatar">S</div>
+</div>
+
+</header>
+
+
+<aside class="sidebar">
+
+<button class="nav active" data-page="dashboard">
+🏠 Dashboard
+</button>
+
+<button class="nav" data-page="materials">
+📚 Study Material
+</button>
+
+<button class="nav" data-page="notes">
+🧠 AI Notes
+</button>
+
+<button class="nav" data-page="quiz">
+📝 Quiz
+</button>
+
+<button class="nav" data-page="progress">
+📈 Progress
+</button>
+
+<button class="nav" data-page="assistant">
+🤖 AI Assistant
+</button>
+
+</aside>
+
+
+<main class="main">
+
+
+<!-- ================= DASHBOARD ================= -->
+
+<section id="dashboard" class="page active">
+
+<h1 class="title">
+Welcome, Student 👋
+</h1>
+
+<p class="subtitle">
+Your personalized learning dashboard
+</p>
+
+
+<div class="grid">
+
+<div class="card">
+<div class="card-title">📚 Study Material</div>
+<div class="value" id="materialCount">0</div>
+<div class="small">Uploaded materials</div>
+</div>
+
+<div class="card">
+<div class="card-title">⏱ Study Hours</div>
+<div class="value">4h 35m</div>
+<div class="small">Total study time</div>
+</div>
+
+<div class="card">
+<div class="card-title">📝 Quizzes Completed</div>
+<div class="value" id="quizCount">0</div>
+</div>
+
+<div class="card">
+<div class="card-title">🔥 Study Streak</div>
+<div class="value">1 day</div>
+</div>
+
+</div>
+
+
+<div class="section">
+
+<div class="section-title">
+⏱ Study Time
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<div class="card-title">
+🏆 Highest Study Time
+</div>
+
+<div class="value">
+2h 45m
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-title">
+📖 Today's Study
+</div>
+
+<div class="value">
+30m
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-title">
+🎯 Daily Study Goal
+</div>
+
+<div class="value">
+2h
+</div>
+
+<br>
+
+<div class="progress">
+<div class="fill" style="width:25%"></div>
+</div>
+
+<div class="small">
+30m / 2h
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="section">
+
+<div class="section-title">
+🤖 AI Recommendation
+</div>
+
+<p>
+Continue learning your current subject and complete one AI-generated quiz today.
+</p>
+
+<button class="btn" onclick="openPage('materials')">
+Continue Learning →
+</button>
+
+</div>
+
+
+<div class="section">
+
+<div class="section-title">
+📚 Continue Learning
+</div>
+
+<div id="dashboardMaterials">
+No study material uploaded.
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ================= STUDY MATERIAL ================= -->
+
+<section id="materials" class="page">
+
+<h1 class="title">
+📚 Study Material
+</h1>
+
+<p class="subtitle">
+Upload and learn from your study material.
+</p>
+
+
+<div class="section">
+
+<div class="section-title">
+📤 Upload Study Material
+</div>
+
+<input
+type="file"
+id="pdfFile"
+accept=".pdf"
+>
+
+<button class="btn" id="uploadPDF">
+Upload PDF
+</button>
+
+<p id="uploadMessage"></p>
+
+</div>
+
+
+<div class="section">
+
+<div class="section-title">
+📁 Stored Study Material
+</div>
+
+<div id="storedMaterials">
+No study material uploaded.
+</div>
+
+</div>
+
+
+<div class="section" id="materialDetails" style="display:none">
+
+<div class="section-title">
+📖 Selected Material
+</div>
+
+<h2 id="selectedMaterialName"></h2>
+
+
+<div class="feature-grid">
+
+
+<div class="feature">
+
+<div class="feature-icon">
+🧠
+</div>
+
+<h3>
+Understand the Topic
+</h3>
+
+<p id="understand">
+Click Analyze Material.
+</p>
+
+</div>
+
+
+<div class="feature">
+
+<div class="feature-icon">
+⭐
+</div>
+
+<h3>
+Important Concepts
+</h3>
+
+<p id="important">
+Click Analyze Material.
+</p>
+
+</div>
+
+
+<div class="feature">
+
+<div class="feature-icon">
+🔊
+</div>
+
+<h3>
+Audio Learning
+</h3>
+
+<p>
+Listen to the material using audio learning.
+</p>
+
+<button class="btn green" id="audioStart">
+▶ Listen
+</button>
+
+<button class="btn gray" id="audioStop">
+⏹ Stop
+</button>
+
+</div>
+
+
+<div class="feature">
+
+<div class="feature-icon">
+❓
+</div>
+
+<h3>
+Why Study This?
+</h3>
+
+<p id="whyStudy">
+Click Analyze Material.
+</p>
+
+</div>
+
+</div>
+
+
+<br>
+
+<button class="btn" id="analyzeMaterial">
+✨ Analyze Material
+</button>
+
+
+<!-- DIAGRAM -->
+
+<div class="section">
+
+<div class="section-title">
+📊 Diagrammatic Representation
+</div>
+
+<p>
+Generate a flowchart or conceptual diagram for the topic.
+</p>
+
+<button class="btn orange" id="materialDiagramBtn">
+📊 Generate Diagram
+</button>
+
+<div id="materialDiagram" class="diagram">
+</div>
+
+</div>
+
+
+<!-- TRANSLATOR -->
+
+<div class="section">
+
+<div class="section-title">
+🌐 Translator
+</div>
+
+<select id="materialLanguage">
+
+<option>English</option>
+<option>Tamil</option>
+<option>French</option>
+<option>Hindi</option>
+<option>Malayalam</option>
+<option>Telugu</option>
+<option>Kannada</option>
+<option>Spanish</option>
+<option>German</option>
+<option>Japanese</option>
+
+</select>
+
+<button class="btn" id="materialTranslate">
+🌐 Translate
+</button>
+
+<div id="materialTranslation" class="output">
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ================= AI NOTES ================= -->
+
+<section id="notes" class="page">
+
+<h1 class="title">
+🧠 AI Notes
+</h1>
+
+<p class="subtitle">
+Generate AI notes from your study material.
+</p>
+
+
+<div class="section">
+
+<select id="notesMaterial">
+<option>
+Select study material
+</option>
+</select>
+
+
+<button class="btn" id="generateNotes">
+✨ Generate AI Notes
+</button>
+
+
+<div id="notesOutput" class="output">
+</div>
+
+
+<div class="section">
+
+<div class="section-title">
+📊 Diagrammatic Representation
+</div>
+
+<button class="btn orange" id="notesDiagramBtn">
+📊 Generate Diagram
+</button>
+
+<div id="notesDiagram" class="diagram">
+</div>
+
+</div>
+
+
+<button class="btn gray" id="copyNotes">
+📋 Copy
+</button>
+
+<button class="btn green" id="downloadNotes">
+⬇ Download
+</button>
+
+
+<div class="section">
+
+<div class="section-title">
+🌐 Translator
+</div>
+
+<select id="notesLanguage">
+
+<option>English</option>
+<option>Tamil</option>
+<option>French</option>
+<option>Hindi</option>
+<option>Malayalam</option>
+<option>Telugu</option>
+<option>Kannada</option>
+<option>Spanish</option>
+<option>German</option>
+
+</select>
+
+
+<button class="btn" id="notesTranslate">
+🌐 Translate
+</button>
+
+
+<div id="notesTranslation" class="output">
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ================= QUIZ ================= -->
+
+<section id="quiz" class="page">
+
+<h1 class="title">
+📝 Quiz
+</h1>
+
+<p class="subtitle">
+Test your knowledge using AI.
+</p>
+
+
+<div class="section">
+
+<select id="quizMaterial">
+<option>
+Select study material
+</option>
+</select>
+
+
+<button class="btn" id="generateQuiz">
+📝 Generate Quiz
+</button>
+
+
+<div id="quizArea">
+</div>
+
+
+<!-- TRANSLATOR ONLY -->
+
+<div class="section">
+
+<div class="section-title">
+🌐 Translator
+</div>
+
+<select id="quizLanguage">
+
+<option>English</option>
+<option>Tamil</option>
+<option>French</option>
+<option>Hindi</option>
+<option>Malayalam</option>
+<option>Telugu</option>
+<option>Kannada</option>
+<option>Spanish</option>
+<option>German</option>
+
+</select>
+
+
+<button class="btn" id="quizTranslate">
+🌐 Translate Quiz
+</button>
+
+
+<div id="quizTranslation" class="output">
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ================= PROGRESS ================= -->
+
+<section id="progress" class="page">
+
+<h1 class="title">
+📈 Progress
+</h1>
+
+<p class="subtitle">
+Track your complete learning progress.
+</p>
+
+
+<div class="grid">
+
+
+<div class="card">
+
+<div class="card-title">
+⏱ Study Time Today
+</div>
+
+<div class="value">
+30m
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-title">
+🔥 Streak
+</div>
+
+<div class="value">
+1 day
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-title">
+🎯 Quiz Accuracy
+</div>
+
+<div class="value" id="accuracy">
+0%
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-title">
+📚 Uploaded Subjects
+</div>
+
+<div class="value" id="subjectCount">
+0
+</div>
+
+</div>
+
+</div>
+
+
+<div class="section">
+
+<div class="section-title">
+📚 Current Subjects
+</div>
+
+
+<div class="grid">
+
+<div class="card">
+<div class="card-title">
+Artificial Intelligence
+</div>
+<div class="value">
+78%
+</div>
+</div>
+
+
+<div class="card">
+<div class="card-title">
+Data Structures
+</div>
+<div class="value">
+65%
+</div>
+</div>
+
+
+<div class="card">
+<div class="card-title">
+Database Management
+</div>
+<div class="value">
+82%
+</div>
+</div>
+
+
+<div class="card">
+<div class="card-title">
+Data Mining
+</div>
+<div class="value">
+58%
+</div>
+</div>
+
+</div>
+
+</div>
+
+
+<div class="section">
+
+<div class="section-title">
+📊 Weekly Study Activity
+</div>
+
+
+<div class="activity">
+
+
+<div class="day">
+
+<div class="bar-area">
+<div class="bar" style="height:70px"></div>
+</div>
+
+<div class="day-name">
+Monday
+</div>
+
+<div class="day-time">
+45 min
+</div>
+
+</div>
+
+
+<div class="day">
+
+<div class="bar-area">
+<div class="bar" style="height:35px"></div>
+</div>
+
+<div class="day-name">
+Tuesday
+</div>
+
+<div class="day-time">
+20 min
+</div>
+
+</div>
+
+
+<div class="day">
+
+<div class="bar-area">
+<div class="bar" style="height:100px"></div>
+</div>
+
+<div class="day-name">
+Wednesday
+</div>
+
+<div class="day-time">
+1h
+</div>
+
+</div>
+
+
+<div class="day">
+
+<div class="bar-area">
+<div class="bar" style="height:50px"></div>
+</div>
+
+<div class="day-name">
+Thursday
+</div>
+
+<div class="day-time">
+30 min
+</div>
+
+</div>
+
+
+<div class="day">
+
+<div class="bar-area">
+<div class="bar" style="height:4px"></div>
+</div>
+
+<div class="day-name">
+Friday
+</div>
+
+<div class="day-time">
+0 min
+</div>
+
+</div>
+
+
+<div class="day">
+
+<div class="bar-area">
+<div class="bar" style="height:4px"></div>
+</div>
+
+<div class="day-name">
+Saturday
+</div>
+
+<div class="day-time">
+0 min
+</div>
+
+</div>
+
+
+<div class="day">
+
+<div class="bar-area">
+<div class="bar" style="height:4px"></div>
+</div>
+
+<div class="day-name">
+Sunday
+</div>
+
+<div class="day-time">
+0 min
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+
+<div class="section">
+
+<div class="section-title">
+📚 Subject Progress
+</div>
+
+
+<div class="subject">
+
+<div class="subject-top">
+<span>Artificial Intelligence</span>
+<strong>78%</strong>
+</div>
+
+<div class="progress">
+<div class="fill" style="width:78%"></div>
+</div>
+
+</div>
+
+
+<div class="subject">
+
+<div class="subject-top">
+<span>Data Structures</span>
+<strong>65%</strong>
+</div>
+
+<div class="progress">
+<div class="fill" style="width:65%"></div>
+</div>
+
+</div>
+
+
+<div class="subject">
+
+<div class="subject-top">
+<span>Database Management</span>
+<strong>82%</strong>
+</div>
+
+<div class="progress">
+<div class="fill" style="width:82%"></div>
+</div>
+
+</div>
+
+
+<div class="subject">
+
+<div class="subject-top">
+<span>Data Mining</span>
+<strong>58%</strong>
+</div>
+
+<div class="progress">
+<div class="fill" style="width:58%"></div>
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="section">
+
+<div class="section-title">
+💡 Learning Insight
+</div>
+
+
+<div class="insights">
+
+
+<div class="insight">
+
+<h3>
+📈 Improvement
+</h3>
+
+<p>
+Your learning activity is improving. Continue studying regularly.
+</p>
+
+</div>
+
+
+<div class="insight">
+
+<h3>
+🔥 Consistency
+</h3>
+
+<p>
+Build a consistent daily study routine to improve long-term learning.
+</p>
+
+</div>
+
+
+<div class="insight">
+
+<h3>
+🎯 Next Goal
+</h3>
+
+<p>
+Complete the 2-hour daily study goal and attempt one quiz.
+</p>
+
+</div>
+
+
+<div class="insight">
+
+<h3>
+🤖 AI Insight
+</h3>
+
+<p>
+Focus more on subjects where your progress is currently below 60%.
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ================= AI ASSISTANT ================= -->
+
+<section id="assistant" class="page">
+
+<h1 class="title">
+🤖 AI Assistant
+</h1>
+
+<p class="subtitle">
+Ask Study AI anything about your studies.
+</p>
+
+
+<div class="section">
+
+<textarea
+id="assistantQuestion"
+placeholder="Ask your question here..."
+></textarea>
+
+
+<button class="btn" id="askAssistant">
+🤖 Ask Study AI
+</button>
+
+
+<div id="assistantOutput" class="output">
+</div>
+
+</div>
+
+</section>
+
+
+</main>
+
+
+<div id="loading" class="loading">
+🤖 Study AI is thinking...
+</div>
+
+
+
+<script>
+
+/* =====================================
+   NAVIGATION
+   THIS FIXES YOUR MAIN PROBLEM
+===================================== */
+
+function openPage(pageName){
+
+    document.querySelectorAll(".page").forEach(function(page){
+        page.classList.remove("active");
+    });
+
+    const selected=document.getElementById(pageName);
+
+    if(selected){
+        selected.classList.add("active");
+    }
+
+    document.querySelectorAll(".nav").forEach(function(button){
+        button.classList.remove("active");
+    });
+
+    const activeButton=document.querySelector(
+        '.nav[data-page="'+pageName+'"]'
+    );
+
+    if(activeButton){
+        activeButton.classList.add("active");
+    }
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+
+document.querySelectorAll(".nav").forEach(function(button){
+
+    button.addEventListener("click",function(){
+
+        const page=this.getAttribute("data-page");
+
+        openPage(page);
+
+    });
+
+});
+
+
+
+/* =====================================
+   GEMINI API CONNECTION
+===================================== */
+
+async function callAPI(endpoint,data){
+
+    document.getElementById("loading").style.display="block";
+
+    try{
+
+        const response=await fetch(
+            "/api/"+endpoint,
+            {
+                method:"POST",
+                headers:{
+                    "Content-Type":"application/json"
+                },
+                body:JSON.stringify(data)
+            }
+        );
+
+        const result=await response.json();
+
+        if(!response.ok){
+
+            throw new Error(
+                result.error || "Server error"
+            );
+
+        }
+
+        return result;
+
+    }catch(error){
+
+        alert(
+            "AI Error: "+error.message
+        );
+
+        throw error;
+
+    }finally{
+
+        document.getElementById("loading").style.display="none";
+
+    }
+
+}
+
+
+
+/* =====================================
+   MATERIAL STORAGE
+===================================== */
+
+let materials=
+JSON.parse(
+    localStorage.getItem("studyMaterials") || "[]"
+);
+
+let selectedMaterial=null;
+
+let currentNotes="";
+
+let currentQuiz=[];
+
+let quizCount=
+Number(
+    localStorage.getItem("quizCount") || 0
+);
+
+
+
+function saveMaterials(){
+
+    localStorage.setItem(
+        "studyMaterials",
+        JSON.stringify(materials)
+    );
+
+}
+
+
+
+function updateCounts(){
+
+    document.getElementById(
+        "materialCount"
+    ).innerText=materials.length;
+
+    document.getElementById(
+        "quizCount"
+    ).innerText=quizCount;
+
+    document.getElementById(
+        "subjectCount"
+    ).innerText=materials.length;
+
+}
+
+
+
+function escapeHTML(text){
+
+    return String(text).replace(
+        /[&<>"']/g,
+        function(character){
+
+            return {
+                "&":"&amp;",
+                "<":"&lt;",
+                ">":"&gt;",
+                '"':"&quot;",
+                "'":"&#39;"
+            }[character];
+
+        }
+    );
+
+}
+
+
+
+/* =====================================
+   RENDER MATERIALS
+===================================== */
+
+function renderMaterials(){
+
+    const stored=
+        document.getElementById("storedMaterials");
+
+    const dashboard=
+        document.getElementById("dashboardMaterials");
+
+    if(materials.length===0){
+
+        stored.innerHTML=
+            "No study material uploaded.";
+
+        dashboard.innerHTML=
+            "No study material uploaded.";
+
+        return;
+
+    }
+
+
+    stored.innerHTML="";
+
+    dashboard.innerHTML="";
+
+
+    materials.forEach(function(material){
+
+        const div=
+            document.createElement("div");
+
+        div.className="material";
+
+        div.innerHTML=
+            "<div class='material-name'>📄 "+
+            escapeHTML(material.name)+
+            "</div>"+
+            "<div class='material-date'>"+
+            material.date+
+            "</div>";
+
+        div.onclick=function(){
+
+            selectMaterial(material);
+
+        };
+
+        stored.appendChild(div);
+
+
+
+        const dash=
+            document.createElement("div");
+
+        dash.className="material";
+
+        dash.innerHTML=
+            "<div class='material-name'>📄 "+
+            escapeHTML(material.name)+
+            "</div>";
+
+        dash.onclick=function(){
+
+            openPage("materials");
+
+            selectMaterial(material);
+
+        };
+
+        dashboard.appendChild(dash);
+
+    });
+
+}
+
+
+
+function updateSelectors(){
+
+    const notes=
+        document.getElementById("notesMaterial");
+
+    const quiz=
+        document.getElementById("quizMaterial");
+
+
+    notes.innerHTML=
+        "<option value=''>Select study material</option>";
+
+    quiz.innerHTML=
+        "<option value=''>Select study material</option>";
+
+
+    materials.forEach(function(material){
+
+        const option=
+            document.createElement("option");
+
+        option.value=material.id;
+
+        option.textContent=material.name;
+
+        notes.appendChild(
+            option.cloneNode(true)
+        );
+
+        quiz.appendChild(
+            option.cloneNode(true)
+        );
+
+    });
+
+}
+
+
+
+function selectMaterial(material){
+
+    selectedMaterial=material;
+
+    document.getElementById(
+        "materialDetails"
+    ).style.display="block";
+
+    document.getElementById(
+        "selectedMaterialName"
+    ).innerText=material.name;
+
+    window.scrollTo({
+        top:document.getElementById(
+            "materialDetails"
+        ).offsetTop,
+        behavior:"smooth"
+    });
+
+}
+
+
+
+function getMaterial(id){
+
+    return materials.find(
+        function(material){
+
+            return String(material.id)===String(id);
+
+        }
+    );
+
+}
+
+
+
+/* =====================================
+   PDF UPLOAD
+===================================== */
+
+document.getElementById(
+    "uploadPDF"
+).addEventListener(
+    "click",
+    async function(){
+
+        const file=
+            document.getElementById(
+                "pdfFile"
+            ).files[0];
+
+
+        if(!file){
+
+            alert("Please select a PDF.");
+
+            return;
+
+        }
+
+
+        try{
+
+            document.getElementById(
+                "uploadMessage"
+            ).innerText=
+                "Reading PDF...";
+
+
+            const buffer=
+                await file.arrayBuffer();
+
+
+            const pdf=
+                await pdfjsLib.getDocument({
+                    data:buffer
+                }).promise;
+
+
+            let text="";
+
+
+            for(
+                let pageNumber=1;
+                pageNumber<=pdf.numPages;
+                pageNumber++
+            ){
+
+                const page=
+                    await pdf.getPage(pageNumber);
+
+
+                const content=
+                    await page.getTextContent();
+
+
+                text+=
+                    content.items
+                    .map(function(item){
+                        return item.str;
+                    })
+                    .join(" ")
+                    +"\n";
+
+            }
+
+
+            const material={
+
+                id:Date.now(),
+
+                name:file.name,
+
+                text:text,
+
+                date:new Date()
+                    .toLocaleDateString()
+
+            };
+
+
+            materials.push(material);
+
+            saveMaterials();
+
+            renderMaterials();
+
+            updateSelectors();
+
+            updateCounts();
+
+
+            document.getElementById(
+                "uploadMessage"
+            ).innerText=
+                "✅ PDF uploaded successfully.";
+
+        }catch(error){
+
+            alert(
+                "PDF error: "+error.message
+            );
+
+        }
+
+    }
+);
+
+
+
+/* =====================================
+   ANALYZE MATERIAL
+===================================== */
+
+document.getElementById(
+    "analyzeMaterial"
+).addEventListener(
+    "click",
+    async function(){
+
+        if(!selectedMaterial){
+
+            alert(
+                "Select a study material first."
+            );
+
+            return;
+
+        }
+
+
+        try{
+
+            const result=
+                await callAPI(
+                    "analyze",
+                    {
+                        text:selectedMaterial.text
+                    }
+                );
+
+
+            document.getElementById(
+                "understand"
+            ).innerText=result.understand;
+
+
+            document.getElementById(
+                "important"
+            ).innerText=result.important;
+
+
+            document.getElementById(
+                "whyStudy"
+            ).innerText=result.why;
+
+        }catch(error){
+
+            console.log(error);
+
+        }
+
+    }
+);
+
+
+
+/* =====================================
+   MATERIAL TRANSLATOR
+===================================== */
+
+document.getElementById(
+    "materialTranslate"
+).addEventListener(
+    "click",
+    async function(){
+
+        if(!selectedMaterial){
+
+            alert(
+                "Select a study material first."
+            );
+
+            return;
+
+        }
+
+
+        const language=
+            document.getElementById(
+                "materialLanguage"
+            ).value;
+
+
+        try{
+
+            const result=
+                await callAPI(
+                    "translate",
+                    {
+                        text:selectedMaterial.text,
+                        language:language
+                    }
+                );
+
+
+            const output=
+                document.getElementById(
+                    "materialTranslation"
+                );
+
+
+            output.style.display="block";
+
+            output.innerText=
+                result.translation;
+
+        }catch(error){
+
+            console.log(error);
+
+        }
+
+    }
+);
+
+
+
+/* =====================================
+   AUDIO LEARNING
+===================================== */
+
+document.getElementById(
+    "audioStart"
+).addEventListener(
+    "click",
+    function(){
+
+        if(!selectedMaterial){
+
+            alert(
+                "Select study material first."
+            );
+
+            return;
+
+        }
+
+
+        speechSynthesis.cancel();
+
+
+        const speech=
+            new SpeechSynthesisUtterance(
+                selectedMaterial.text
+                .substring(0,12000)
+            );
+
+
+        speech.rate=.9;
+
+
+        speechSynthesis.speak(
+            speech
+        );
+
+    }
+);
+
+
+
+document.getElementById(
+    "audioStop"
+).addEventListener(
+    "click",
+    function(){
+
+        speechSynthesis.cancel();
+
+    }
+);
+
+
+
+/* =====================================
+   DIAGRAM
+===================================== */
+
+async function generateDiagram(
+    text,
+    container
+){
+
+    container.style.display="block";
+
+    container.innerHTML=
+        "Creating diagram...";
+
+
+    try{
+
+        const result=
+            await callAPI(
+                "diagram",
+                {
+                    text:text
+                }
+            );
+
+
+        container.innerHTML="";
+
+
+        const diagram=
+            document.createElement("div");
+
+
+        diagram.className="mermaid";
+
+
+        diagram.textContent=
+            result.diagram;
+
+
+        container.appendChild(
+            diagram
+        );
+
+
+        mermaid.run({
+            nodes:[diagram]
+        });
+
+
+    }catch(error){
+
+        container.innerText=
+            "Diagram error: "+
+            error.message;
+
+    }
+
+}
+
+
+
+document.getElementById(
+    "materialDiagramBtn"
+).addEventListener(
+    "click",
+    function(){
+
+        if(!selectedMaterial){
+
+            alert(
+                "Select a study material first."
+            );
+
+            return;
+
+        }
+
+
+        generateDiagram(
+            selectedMaterial.text,
+            document.getElementById(
+                "materialDiagram"
+            )
+        );
+
+    }
+);
+
+
+
+/* =====================================
+   AI NOTES
+===================================== */
+
+document.getElementById(
+    "generateNotes"
+).addEventListener(
+    "click",
+    async function(){
+
+        const material=
+            getMaterial(
+                document.getElementById(
+                    "notesMaterial"
+                ).value
+            );
+
+
+        if(!material){
+
+            alert(
+                "Select study material."
+            );
+
+            return;
+
+        }
+
+
+        try{
+
+            const result=
+                await callAPI(
+                    "notes",
+                    {
+                        text:material.text
+                    }
+                );
+
+
+            currentNotes=
+                result.notes;
+
+
+            const output=
+                document.getElementById(
+                    "notesOutput"
+                );
+
+
+            output.style.display="block";
+
+            output.innerText=
+                currentNotes;
+
+        }catch(error){
+
+            console.log(error);
+
+        }
+
+    }
+);
+
+
+
+/* NOTES DIAGRAM */
+
+document.getElementById(
+    "notesDiagramBtn"
+).addEventListener(
+    "click",
+    function(){
+
+        if(!currentNotes){
+
+            alert(
+                "Generate AI Notes first."
+            );
+
+            return;
+
+        }
+
+
+        generateDiagram(
+            currentNotes,
+            document.getElementById(
+                "notesDiagram"
+            )
+        );
+
+    }
+);
+
+
+
+/* COPY NOTES */
+
+document.getElementById(
+    "copyNotes"
+).addEventListener(
+    "click",
+    async function(){
+
+        if(!currentNotes){
+
+            alert(
+                "Generate notes first."
+            );
+
+            return;
+
+        }
+
+
+        await navigator.clipboard.writeText(
+            currentNotes
+        );
+
+
+        alert(
+            "✅ Notes copied."
+        );
+
+    }
+);
+
+
+
+/* DOWNLOAD NOTES */
+
+document.getElementById(
+    "downloadNotes"
+).addEventListener(
+    "click",
+    function(){
+
+        if(!currentNotes){
+
+            alert(
+                "Generate notes first."
+            );
+
+            return;
+
+        }
+
+
+        const blob=
+            new Blob(
+                [currentNotes],
+                {
+                    type:"text/plain"
+                }
+            );
+
+
+        const url=
+            URL.createObjectURL(blob);
+
+
+        const link=
+            document.createElement("a");
+
+
+        link.href=url;
+
+        link.download=
+            "Study-AI-Notes.txt";
+
+
+        link.click();
+
+
+        URL.revokeObjectURL(url);
+
+    }
+);
+
+
+
+/* NOTES TRANSLATOR */
+
+document.getElementById(
+    "notesTranslate"
+).addEventListener(
+    "click",
+    async function(){
+
+        if(!currentNotes){
+
+            alert(
+                "Generate AI Notes first."
+            );
+
+            return;
+
+        }
+
+
+        const language=
+            document.getElementById(
+                "notesLanguage"
+            ).value;
+
+
+        try{
+
+            const result=
+                await callAPI(
+                    "translate",
+                    {
+                        text:currentNotes,
+                        language:language
+                    }
+                );
+
+
+            const output=
+                document.getElementById(
+                    "notesTranslation"
+                );
+
+
+            output.style.display="block";
+
+            output.innerText=
+                result.translation;
+
+        }catch(error){
+
+            console.log(error);
+
+        }
+
+    }
+);
+
+
+
+/* =====================================
+   QUIZ
+===================================== */
+
+document.getElementById(
+    "generateQuiz"
+).addEventListener(
+    "click",
+    async function(){
+
+        const material=
+            getMaterial(
+                document.getElementById(
+                    "quizMaterial"
+                ).value
+            );
+
+
+        if(!material){
+
+            alert(
+                "Select study material."
+            );
+
+            return;
+
+        }
+
+
+        try{
+
+            const result=
+                await callAPI(
+                    "quiz",
+                    {
+                        text:material.text
+                    }
+                );
+
+
+            currentQuiz=
+                result.quiz;
+
+
+            renderQuiz();
+
+        }catch(error){
+
+            console.log(error);
+
+        }
+
+    }
+);
+
+
+
+function renderQuiz(){
+
+    const area=
+        document.getElementById(
+            "quizArea"
+        );
+
+
+    area.innerHTML="";
+
+
+    currentQuiz.forEach(
+        function(question,index){
+
+            const div=
+                document.createElement(
+                    "div"
+                );
+
+
+            div.className=
+                "quiz-question";
+
+
+            let html=
+                "<h3>"+
+                (index+1)+
+                ". "+
+                escapeHTML(
+                    question.question
+                )+
+                "</h3>";
+
+
+            question.options.forEach(
+                function(option,optionIndex){
+
+                    html+=
+                        "<label class='option'>"+
+                        "<input type='radio' "+
+                        "name='question"+
+                        index+"' "+
+                        "value='"+
+                        optionIndex+
+                        "'> "+
+                        escapeHTML(option)+
+                        "</label>";
+
+                }
+            );
+
+
+            div.innerHTML=html;
+
+            area.appendChild(div);
+
+        }
+    );
+
+
+    const submit=
+        document.createElement(
+            "button"
+        );
+
+
+    submit.className=
+        "btn";
+
+
+    submit.innerText=
+        "✅ Submit Quiz";
+
+
+    submit.onclick=
+        submitQuiz;
+
+
+    area.appendChild(
+        submit
+    );
+
+}
+
+
+
+function submitQuiz(){
+
+    let score=0;
+
+
+    currentQuiz.forEach(
+        function(question,index){
+
+            const selected=
+                document.querySelector(
+                    "input[name='question"+
+                    index+
+                    "']:checked"
+                );
+
+
+            if(
+                selected &&
+                Number(selected.value)===
+                Number(question.answer)
+            ){
+
+                score++;
+
+            }
+
+        }
+    );
+
+
+    const accuracy=
+        Math.round(
+            score/currentQuiz.length*100
+        );
+
+
+    quizCount++;
+
+
+    localStorage.setItem(
+        "quizCount",
+        quizCount
+    );
+
+
+    document.getElementById(
+        "quizCount"
+    ).innerText=quizCount;
+
+
+    document.getElementById(
+        "accuracy"
+    ).innerText=
+        accuracy+"%";
+
+
+    const result=
+        document.createElement(
+            "div"
+        );
+
+
+    result.className="score";
+
+
+    result.innerText=
+        "🎉 Score: "+
+        score+
+        "/"+
+        currentQuiz.length+
+        " | Accuracy: "+
+        accuracy+
+        "%";
+
+
+    document.getElementById(
+        "quizArea"
+    ).appendChild(result);
+
+}
+
+
+
+/* =====================================
+   QUIZ TRANSLATOR
+   NO DIAGRAM HERE
+===================================== */
+
+document.getElementById(
+    "quizTranslate"
+).addEventListener(
+    "click",
+    async function(){
+
+        if(!currentQuiz.length){
+
+            alert(
+                "Generate the quiz first."
+            );
+
+            return;
+
+        }
+
+
+        let text="";
+
+
+        currentQuiz.forEach(
+            function(question,index){
+
+                text+=
+                    "Question "+
+                    (index+1)+
+                    ": "+
+                    question.question+
+                    "\n";
+
+
+                question.options.forEach(
+                    function(option,index){
+
+                        text+=
+                            String.fromCharCode(
+                                65+index
+                            )+
+                            ". "+
+                            option+
+                            "\n";
+
+                    }
+                );
+
+
+                text+="\n";
+
+            }
+        );
+
+
+        const language=
+            document.getElementById(
+                "quizLanguage"
+            ).value;
+
+
+        try{
+
+            const result=
+                await callAPI(
+                    "translate",
+                    {
+                        text:text,
+                        language:language
+                    }
+                );
+
+
+            const output=
+                document.getElementById(
+                    "quizTranslation"
+                );
+
+
+            output.style.display="block";
+
+            output.innerText=
+                result.translation;
+
+        }catch(error){
+
+            console.log(error);
+
+        }
+
+    }
+);
+
+
+
+/* =====================================
+   AI ASSISTANT
+===================================== */
+
+document.getElementById(
+    "askAssistant"
+).addEventListener(
+    "click",
+    async function(){
+
+        const question=
+            document.getElementById(
+                "assistantQuestion"
+            ).value.trim();
+
+
+        if(!question){
+
+            alert(
+                "Ask your question first."
+            );
+
+            return;
+
+        }
+
+
+        try{
+
+            const result=
+                await callAPI(
+                    "chat",
+                    {
+                        question:question
+                    }
+                );
+
+
+            const output=
+                document.getElementById(
+                    "assistantOutput"
+                );
+
+
+            output.style.display="block";
+
+            output.innerText=
+                result.answer;
+
+        }catch(error){
+
+            console.log(error);
+
+        }
+
+    }
+);
+
+
+
+/* =====================================
+   INITIAL LOAD
+===================================== */
+
+renderMaterials();
+
+updateSelectors();
+
+updateCounts();
+
+</script>
+
+</body>
+</html>

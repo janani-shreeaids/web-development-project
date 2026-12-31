@@ -1,0 +1,2559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>StudyAI - Cognitive Learning Assistant</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<style>
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#f4f6fb;
+color:#172033;
+}
+
+/* ================= LOGIN ================= */
+
+#login{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(135deg,#5865f2,#805ad5);
+}
+
+.login-box{
+width:390px;
+background:white;
+padding:40px;
+border-radius:22px;
+box-shadow:0 20px 60px rgba(0,0,0,.2);
+}
+
+.login-box h1{
+text-align:center;
+font-size:32px;
+margin-bottom:8px;
+}
+
+.login-box h1 span{
+color:#6674f5;
+}
+
+.login-box p{
+text-align:center;
+color:#777;
+margin-bottom:28px;
+}
+
+.login-box label{
+display:block;
+font-weight:bold;
+margin:15px 0 7px;
+}
+
+.login-box input{
+width:100%;
+padding:13px;
+border:1px solid #ddd;
+border-radius:9px;
+outline:none;
+}
+
+.login-btn{
+width:100%;
+padding:14px;
+margin-top:20px;
+border:0;
+border-radius:10px;
+background:#6674f5;
+color:white;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* ================= APP ================= */
+
+#app{
+display:none;
+}
+
+.sidebar{
+position:fixed;
+left:0;
+top:0;
+width:240px;
+height:100vh;
+background:#111827;
+color:white;
+padding:25px 15px;
+}
+
+.logo{
+font-size:26px;
+font-weight:bold;
+padding:0 12px;
+margin-bottom:35px;
+}
+
+.logo span{
+color:#7885ff;
+}
+
+.menu button{
+display:block;
+width:100%;
+padding:14px;
+margin:5px 0;
+border:0;
+border-radius:9px;
+background:transparent;
+color:#aeb6c7;
+text-align:left;
+font-size:15px;
+cursor:pointer;
+}
+
+.menu button:hover,
+.menu button.active{
+background:#29334a;
+color:white;
+}
+
+.logout{
+position:absolute;
+bottom:20px;
+left:15px;
+width:210px!important;
+}
+
+/* ================= MAIN ================= */
+
+.main{
+margin-left:240px;
+padding:28px;
+}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+}
+
+.student{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.avatar{
+width:40px;
+height:40px;
+border-radius:50%;
+background:#6674f5;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+}
+
+/* ================= PAGES ================= */
+
+.page{
+display:none;
+}
+
+.page.active{
+display:block;
+}
+
+/* ================= DASHBOARD ================= */
+
+.welcome{
+background:linear-gradient(120deg,#5f6ef4,#8358df);
+color:white;
+padding:28px;
+border-radius:18px;
+margin-bottom:22px;
+}
+
+.welcome h2{
+margin-bottom:7px;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:16px;
+margin-bottom:22px;
+}
+
+.stat{
+background:white;
+padding:22px;
+border-radius:15px;
+box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+.stat-icon{
+font-size:25px;
+margin-bottom:8px;
+}
+
+.stat h3{
+font-size:25px;
+}
+
+.stat p{
+color:#788293;
+margin-top:6px;
+}
+
+.grid3{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+margin-bottom:20px;
+}
+
+.small-card{
+background:white;
+padding:22px;
+border-radius:16px;
+box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+.small-card .icon{
+font-size:28px;
+margin-bottom:12px;
+}
+
+.small-card h3{
+color:#697386;
+margin-bottom:8px;
+}
+
+.small-card h2{
+font-size:27px;
+}
+
+.small-card p{
+color:#858d9c;
+font-size:14px;
+margin-top:7px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:17px;
+margin-bottom:20px;
+box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+.card h2{
+margin-bottom:16px;
+}
+
+.recommendation{
+background:#f1f3ff;
+border-left:5px solid #6674f5;
+padding:18px;
+border-radius:12px;
+line-height:1.6;
+}
+
+.continue{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#fafbff;
+padding:20px;
+border-radius:12px;
+}
+
+.btn{
+border:0;
+padding:11px 17px;
+border-radius:9px;
+background:#6674f5;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+.btn.green{
+background:#16a37b;
+}
+
+.btn.gray{
+background:#edf0ff;
+color:#5966e8;
+}
+
+/* ================= MATERIAL ================= */
+
+.upload{
+display:block;
+border:2px dashed #aeb7ff;
+padding:45px;
+text-align:center;
+border-radius:17px;
+background:#fafaff;
+cursor:pointer;
+}
+
+.upload input{
+display:none;
+}
+
+.upload-icon{
+font-size:50px;
+margin-bottom:10px;
+}
+
+.file-name{
+color:#6674f5;
+font-weight:bold;
+margin-top:12px;
+}
+
+.material-box{
+display:none;
+margin-top:20px;
+}
+
+.ai-tools{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+margin-top:20px;
+}
+
+.tool{
+background:#fafbff;
+border:1px solid #e8ebf3;
+padding:20px;
+border-radius:13px;
+}
+
+.tool h3{
+margin-bottom:8px;
+}
+
+.tool p{
+color:#70798a;
+line-height:1.5;
+margin-bottom:14px;
+}
+
+.output{
+display:none;
+margin-top:20px;
+padding:22px;
+background:#f7f8ff;
+border-left:5px solid #6674f5;
+border-radius:12px;
+line-height:1.7;
+white-space:pre-wrap;
+}
+
+/* ================= NOTES ================= */
+
+.notes-box{
+background:#fafbff;
+padding:25px;
+border-radius:14px;
+line-height:1.8;
+white-space:pre-wrap;
+min-height:180px;
+}
+
+/* ================= QUIZ ================= */
+
+.question{
+background:#fafbff;
+padding:20px;
+border-radius:13px;
+margin:15px 0;
+border:1px solid #e8ebf2;
+}
+
+.option{
+display:block;
+padding:12px;
+background:white;
+border:1px solid #ddd;
+border-radius:8px;
+margin-top:8px;
+cursor:pointer;
+}
+
+.result{
+margin-top:20px;
+padding:20px;
+border-radius:12px;
+background:#effaf5;
+border-left:5px solid #16a37b;
+}
+
+/* ================= PROGRESS ================= */
+
+.week{
+display:grid;
+grid-template-columns:repeat(7,1fr);
+gap:10px;
+}
+
+.day{
+text-align:center;
+color:#687385;
+}
+
+.activity{
+margin-top:8px;
+padding:15px 5px;
+border-radius:9px;
+background:#eef0ff;
+color:#5966e8;
+font-weight:bold;
+}
+
+.progress-item{
+margin:15px 0;
+}
+
+.progress-title{
+display:flex;
+justify-content:space-between;
+margin-bottom:7px;
+font-weight:bold;
+}
+
+.bar{
+height:9px;
+background:#e7e9ef;
+border-radius:10px;
+overflow:hidden;
+}
+
+.fill{
+height:100%;
+background:#6674f5;
+}
+
+/* ================= CHAT ================= */
+
+.chat{
+background:white;
+border-radius:16px;
+overflow:hidden;
+}
+
+.chat-body{
+height:430px;
+padding:20px;
+overflow-y:auto;
+}
+
+.message{
+max-width:75%;
+padding:12px 15px;
+border-radius:13px;
+margin-bottom:12px;
+line-height:1.5;
+}
+
+.bot{
+background:#eef0ff;
+}
+
+.user{
+background:#6674f5;
+color:white;
+margin-left:auto;
+}
+
+.chat-input{
+display:flex;
+gap:8px;
+padding:15px;
+border-top:1px solid #eee;
+}
+
+.chat-input input{
+flex:1;
+padding:12px;
+border:1px solid #ddd;
+border-radius:9px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+
+.sidebar{
+width:200px;
+}
+
+.main{
+margin-left:200px;
+}
+
+.stats{
+grid-template-columns:repeat(2,1fr);
+}
+
+.grid3{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+LOGIN
+===================================================== -->
+
+<div id="login">
+
+<div class="login-box">
+
+<h1>Study<span>AI</span> 🤖</h1>
+
+<p>Your Cognitive Learning Assistant</p>
+
+<label>Email</label>
+
+<input id="email"
+type="email"
+placeholder="Enter your email">
+
+<label>Password</label>
+
+<input id="password"
+type="password"
+placeholder="Enter password">
+
+<button class="login-btn"
+onclick="loginUser()">
+
+Login
+
+</button>
+
+<p id="loginError"
+style="color:red;margin-top:12px;margin-bottom:0;">
+</p>
+
+</div>
+
+</div>
+
+
+
+<!-- =====================================================
+APPLICATION
+===================================================== -->
+
+<div id="app">
+
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+<div class="logo">
+Study<span>AI</span> 🤖
+</div>
+
+
+<div class="menu">
+
+<button class="active"
+onclick="showPage('dashboard',this)">
+🏠 Dashboard
+</button>
+
+<button onclick="showPage('materials',this)">
+📚 Study Material
+</button>
+
+<button onclick="showPage('notes',this)">
+🧠 AI Notes
+</button>
+
+<button onclick="showPage('quiz',this)">
+📝 Quiz
+</button>
+
+<button onclick="showPage('progress',this)">
+📊 Progress
+</button>
+
+<button onclick="showPage('assistant',this)">
+🤖 AI Assistant
+</button>
+
+</div>
+
+
+<button class="menu button logout"
+onclick="logoutUser()">
+
+🚪 Logout
+
+</button>
+
+</aside>
+
+
+
+<main class="main">
+
+
+<div class="topbar">
+
+<h1 id="pageTitle">
+Dashboard
+</h1>
+
+<div class="student">
+
+<span id="studentName">
+Student
+</span>
+
+<div class="avatar">
+S
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- =====================================================
+DASHBOARD
+===================================================== -->
+
+<section id="dashboard"
+class="page active">
+
+
+<div class="welcome">
+
+<h2>
+Welcome, <span id="welcomeName">Student</span> 👋
+</h2>
+
+<p>
+Your personalized learning dashboard
+</p>
+
+</div>
+
+
+<!-- MAIN DASHBOARD STATS -->
+
+<div class="stats">
+
+
+<div class="stat">
+
+<div class="stat-icon">📚</div>
+
+<h3 id="dashMaterials">0</h3>
+
+<p>Study Materials</p>
+
+</div>
+
+
+<div class="stat">
+
+<div class="stat-icon">⏱️</div>
+
+<h3 id="dashHours">0h 0m</h3>
+
+<p>Study Hours</p>
+
+</div>
+
+
+<div class="stat">
+
+<div class="stat-icon">📝</div>
+
+<h3 id="dashQuiz">0</h3>
+
+<p>Quizzes Completed</p>
+
+</div>
+
+
+<div class="stat">
+
+<div class="stat-icon">🔥</div>
+
+<h3 id="dashStreak">1 Day</h3>
+
+<p>Study Streak</p>
+
+</div>
+
+
+</div>
+
+
+<!-- DIFFERENT DASHBOARD INFORMATION -->
+
+<div class="grid3">
+
+
+<div class="small-card">
+
+<div class="icon">🏆</div>
+
+<h3>Highest Study Time</h3>
+
+<h2 id="highestTime">
+2h 45m
+</h2>
+
+<p>
+Your best study time in one day.
+</p>
+
+</div>
+
+
+<div class="small-card">
+
+<div class="icon">📅</div>
+
+<h3>Today's Study Time</h3>
+
+<h2 id="todayTime">
+45m
+</h2>
+
+<p>
+Keep going toward your daily goal.
+</p>
+
+</div>
+
+
+<div class="small-card">
+
+<div class="icon">🎯</div>
+
+<h3>Daily Study Goal</h3>
+
+<h2>2h</h2>
+
+<p>
+Recommended focused study target.
+</p>
+
+</div>
+
+
+</div>
+
+
+<!-- AI RECOMMENDATION -->
+
+<div class="card">
+
+<h2>🤖 AI Recommendation</h2>
+
+<div class="recommendation">
+
+<b>✨</b>
+
+<p id="dashboardRecommendation">
+
+Upload your study material to let StudyAI understand your learning content and recommend what you should study next.
+
+</p>
+
+</div>
+
+</div>
+
+
+<!-- CONTINUE -->
+
+<div class="card">
+
+<h2>🚀 Continue Learning</h2>
+
+<div class="continue">
+
+<div>
+
+<h3 id="continueTitle">
+No study material uploaded
+</h3>
+
+<p id="continueDescription"
+style="color:#70798a;margin-top:6px;">
+
+Upload a PDF to begin your learning journey.
+
+</p>
+
+</div>
+
+<button class="btn"
+onclick="showPage('materials')">
+
+Continue →
+
+</button>
+
+</div>
+
+</div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+STUDY MATERIAL
+===================================================== -->
+
+<section id="materials"
+class="page">
+
+
+<div class="card">
+
+<h2>📚 Study Material</h2>
+
+<p style="color:#70798a;margin-bottom:20px;">
+
+Upload your study material once. StudyAI will process it and use it for understanding, important concepts, notes and quizzes.
+
+</p>
+
+
+<label class="upload">
+
+<input type="file"
+id="pdfInput"
+accept=".pdf">
+
+<div class="upload-icon">
+📄
+</div>
+
+<h3>
+Upload PDF
+</h3>
+
+<p style="color:#777;margin-top:7px;">
+Click to upload your study material
+</p>
+
+<div class="file-name"
+id="fileName">
+
+No PDF selected
+
+</div>
+
+</label>
+
+
+<div class="material-box"
+id="materialBox">
+
+
+<div class="card"
+style="box-shadow:none;background:#fafbff;">
+
+<h3>
+📄 Stored Study Material
+</h3>
+
+<p id="materialDetails"
+style="color:#687385;margin-top:8px;">
+</p>
+
+
+<!-- IMPORTANT: NO AI NOTES HERE -->
+
+<div class="ai-tools">
+
+
+<div class="tool">
+
+<h3>
+💡 Understand Topic
+</h3>
+
+<p>
+Find out what this PDF actually teaches, why it is useful and how you should study it.
+</p>
+
+<button class="btn"
+onclick="understandMaterial()">
+
+Understand
+
+</button>
+
+</div>
+
+
+<div class="tool">
+
+<h3>
+🔍 Important Concepts
+</h3>
+
+<p>
+Extract important concepts directly from your uploaded material.
+</p>
+
+<button class="btn"
+onclick="findConcepts()">
+
+Find Concepts
+
+</button>
+
+</div>
+
+
+<div class="tool">
+
+<h3>
+🎧 Audio Learning
+</h3>
+
+<p>
+Listen to a simple explanation of the uploaded material.
+</p>
+
+<button class="btn green"
+onclick="audioLearning()">
+
+▶ Play Audio
+
+</button>
+
+</div>
+
+
+<div class="tool">
+
+<h3>
+🎯 Why Study This?</h3>
+
+<p>
+Understand the purpose and real-world importance of this topic.
+</p>
+
+<button class="btn"
+onclick="whyStudy()">
+
+Explain
+
+</button>
+
+</div>
+
+
+</div>
+
+
+<div id="materialOutput"
+class="output">
+</div>
+
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+AI NOTES
+===================================================== -->
+
+<section id="notes"
+class="page">
+
+
+<div class="card">
+
+<h2>🧠 AI Notes</h2>
+
+<p style="color:#70798a;margin-bottom:18px;">
+
+Generate detailed notes from the stored study material.
+
+</p>
+
+
+<button class="btn"
+onclick="generateNotes()">
+
+Generate AI Notes
+
+</button>
+
+<button class="btn gray"
+onclick="copyNotes()">
+
+📋 Copy
+
+</button>
+
+<button class="btn gray"
+onclick="downloadNotes()">
+
+⬇ Save Notes
+
+</button>
+
+
+<div class="notes-box"
+id="notesOutput"
+style="margin-top:20px;">
+
+Select your uploaded study material and generate AI notes.
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+QUIZ
+===================================================== -->
+
+<section id="quiz"
+class="page">
+
+
+<div class="card">
+
+<h2>📝 AI Quiz</h2>
+
+<p style="color:#70798a;margin-bottom:20px;">
+
+Generate a quiz from your uploaded study material.
+
+</p>
+
+
+<button class="btn green"
+onclick="generateQuiz()">
+
+Generate Quiz
+
+</button>
+
+
+<div id="quizArea"
+style="margin-top:20px;">
+
+Upload a study material first.
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+PROGRESS
+===================================================== -->
+
+<section id="progress"
+class="page">
+
+
+<div class="card">
+
+<h2>📊 Learning Progress</h2>
+
+<p style="color:#70798a;margin-bottom:20px;">
+
+See how consistently you are learning.
+
+</p>
+
+
+<div class="stats">
+
+
+<div class="stat">
+
+<div class="stat-icon">⏱️</div>
+
+<h3 id="progressHours">
+0h 0m
+</h3>
+
+<p>Total Study Time</p>
+
+</div>
+
+
+<div class="stat">
+
+<div class="stat-icon">🔥</div>
+
+<h3 id="progressStreak">
+1 Day
+</h3>
+
+<p>Learning Streak</p>
+
+</div>
+
+
+<div class="stat">
+
+<div class="stat-icon">🎯</div>
+
+<h3 id="progressAccuracy">
+0%
+</h3>
+
+<p>Quiz Accuracy</p>
+
+</div>
+
+
+<div class="stat">
+
+<div class="stat-icon">🏆</div>
+
+<h3 id="strongSubject">
+Getting Started
+</h3>
+
+<p>Current Subject</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+
+<!-- WEEK -->
+
+<div class="card">
+
+<h2>📅 Weekly Study Activity</h2>
+
+<div class="week">
+
+<div class="day">Mon<div class="activity" id="day0">0m</div></div>
+
+<div class="day">Tue<div class="activity" id="day1">0m</div></div>
+
+<div class="day">Wed<div class="activity" id="day2">0m</div></div>
+
+<div class="day">Thu<div class="activity" id="day3">0m</div></div>
+
+<div class="day">Fri<div class="activity" id="day4">0m</div></div>
+
+<div class="day">Sat<div class="activity" id="day5">0m</div></div>
+
+<div class="day">Sun<div class="activity" id="day6">0m</div></div>
+
+</div>
+
+</div>
+
+
+
+<!-- SUBJECT PROGRESS -->
+
+<div class="card">
+
+<h2>📚 Subject Progress</h2>
+
+<div id="subjectProgress">
+
+<p style="color:#70798a;">
+Upload study material to begin tracking your subject.
+</p>
+
+</div>
+
+</div>
+
+
+
+<!-- LEARNING INSIGHTS -->
+
+<div class="card">
+
+<h2>🧠 Learning Insights</h2>
+
+<div class="ai-tools">
+
+
+<div class="tool">
+
+<h3>📈 Improvement</h3>
+
+<p id="improvement">
+
+Complete a quiz to see your improvement.
+
+</p>
+
+</div>
+
+
+<div class="tool">
+
+<h3>🎯 Next Goal</h3>
+
+<p id="nextGoal">
+
+Reach your 2-hour daily study goal.
+
+</p>
+
+</div>
+
+
+<div class="tool">
+
+<h3>🔥 Consistency</h3>
+
+<p id="consistency">
+
+Keep your study streak active.
+
+</p>
+
+</div>
+
+
+<div class="tool">
+
+<h3>🤖 AI Insight</h3>
+
+<p id="progressInsight">
+
+StudyAI will analyse your learning activity.
+
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+AI ASSISTANT
+===================================================== -->
+
+<section id="assistant"
+class="page">
+
+
+<div class="card">
+
+<h2>🤖 AI Assistant</h2>
+
+<p style="color:#70798a;margin-bottom:18px;">
+
+Ask questions about your studies.
+
+</p>
+
+
+<div class="chat">
+
+
+<div class="chat-body"
+id="chatBody">
+
+<div class="message bot">
+
+Hi 👋 I'm StudyAI.
+
+Ask me about a topic, your study material, revision or quizzes.
+
+</div>
+
+</div>
+
+
+<div class="chat-input">
+
+<input id="chatInput"
+placeholder="Ask StudyAI..."
+onkeydown="if(event.key==='Enter')sendChat()">
+
+<button class="btn"
+onclick="sendChat()">
+
+Send
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+</main>
+
+</div>
+
+
+
+<script>
+
+/* =====================================================
+DATA
+===================================================== */
+
+let pdfText="";
+let pdfName="";
+
+let materialCount=0;
+let quizCount=0;
+
+let studyMinutes=0;
+let todayMinutes=45;
+let highestMinutes=165;
+
+let streak=1;
+
+let totalScore=0;
+
+let quizQuestions=[];
+
+
+/* =====================================================
+LOGIN
+===================================================== */
+
+function loginUser(){
+
+let email=
+document.getElementById("email").value.trim();
+
+let password=
+document.getElementById("password").value.trim();
+
+if(!email || !password){
+
+document.getElementById("loginError").innerText=
+"Please enter email and password.";
+
+return;
+
+}
+
+let name=
+email.split("@")[0];
+
+name=
+name.charAt(0).toUpperCase()+
+name.slice(1);
+
+document.getElementById("studentName").innerText=name;
+
+document.getElementById("welcomeName").innerText=name;
+
+document.getElementById("login").style.display="none";
+
+document.getElementById("app").style.display="block";
+
+}
+
+
+/* =====================================================
+LOGOUT
+===================================================== */
+
+function logoutUser(){
+
+document.getElementById("app").style.display="none";
+
+document.getElementById("login").style.display="flex";
+
+}
+
+
+/* =====================================================
+PAGE NAVIGATION
+===================================================== */
+
+function showPage(page,button){
+
+document.querySelectorAll(".page").forEach(p=>{
+p.classList.remove("active");
+});
+
+document.getElementById(page).classList.add("active");
+
+
+document.querySelectorAll(".menu button").forEach(b=>{
+b.classList.remove("active");
+});
+
+if(button){
+button.classList.add("active");
+}
+
+
+let titles={
+dashboard:"Dashboard",
+materials:"Study Material",
+notes:"AI Notes",
+quiz:"Quiz",
+progress:"Progress",
+assistant:"AI Assistant"
+};
+
+document.getElementById("pageTitle").innerText=
+titles[page];
+
+}
+
+
+/* =====================================================
+PDF UPLOAD + PROCESSING
+===================================================== */
+
+document.getElementById("pdfInput")
+.addEventListener("change",async function(e){
+
+let file=e.target.files[0];
+
+if(!file)return;
+
+pdfName=file.name;
+
+document.getElementById("fileName").innerText=
+"📄 "+file.name;
+
+document.getElementById("materialBox").style.display=
+"block";
+
+
+let reader=new FileReader();
+
+reader.onload=async function(){
+
+try{
+
+let data=new Uint8Array(this.result);
+
+let pdf=
+await pdfjsLib.getDocument({data:data}).promise;
+
+pdfText="";
+
+for(let i=1;i<=pdf.numPages;i++){
+
+let page=
+await pdf.getPage(i);
+
+let content=
+await page.getTextContent();
+
+pdfText+=
+content.items.map(x=>x.str).join(" ")+" ";
+
+}
+
+pdfText=
+pdfText.replace(/\s+/g," ").trim();
+
+materialCount=1;
+
+document.getElementById("materialDetails").innerText=
+file.name+
+" • "+
+pdf.numPages+
+" pages • AI processing complete";
+
+
+showMaterialOutput(
+
+"✅ PDF successfully processed!\n\n"+
+"StudyAI has read the text from your material.\n\n"+
+"You can now:\n"+
+"• Understand the topic\n"+
+"• Find important concepts\n"+
+"• Listen to an explanation\n"+
+"• Understand why you should study it\n"+
+"• Generate AI Notes\n"+
+"• Generate a Quiz"
+
+);
+
+updateAll();
+
+}
+
+catch(error){
+
+showMaterialOutput(
+"⚠️ The PDF could not be read. Please try another PDF."
+);
+
+}
+
+};
+
+reader.readAsArrayBuffer(file);
+
+});
+
+
+/* =====================================================
+OUTPUT
+===================================================== */
+
+function showMaterialOutput(text){
+
+let box=
+document.getElementById("materialOutput");
+
+box.style.display="block";
+
+box.innerText=text;
+
+}
+
+
+/* =====================================================
+SUBJECT DETECTION
+===================================================== */
+
+function detectSubject(){
+
+let text=
+pdfText.toLowerCase();
+
+if(
+text.includes("k-means") ||
+text.includes("clustering") ||
+text.includes("classification") ||
+text.includes("data mining")
+)
+return "Data Mining";
+
+if(
+text.includes("normalization") ||
+text.includes("database") ||
+text.includes("sql") ||
+text.includes("transaction")
+)
+return "DBMS";
+
+if(
+text.includes("python") ||
+text.includes("numpy") ||
+text.includes("pandas")
+)
+return "Python";
+
+if(
+text.includes("machine learning") ||
+text.includes("regression") ||
+text.includes("supervised learning")
+)
+return "Machine Learning";
+
+if(
+text.includes("tcp") ||
+text.includes("routing") ||
+text.includes("network") ||
+text.includes("protocol")
+)
+return "Computer Networks";
+
+return "Uploaded Subject";
+
+}
+
+
+/* =====================================================
+UNDERSTAND TOPIC
+===================================================== */
+
+function understandMaterial(){
+
+if(!pdfText){
+
+alert("Please upload a PDF first.");
+
+return;
+
+}
+
+let subject=
+detectSubject();
+
+let sentences=
+pdfText
+.split(/[.!?]+/)
+.map(x=>x.trim())
+.filter(x=>x.length>45);
+
+
+let introduction=
+sentences.slice(0,5).join(". ");
+
+
+let explanation=
+
+"💡 UNDERSTAND THIS MATERIAL\n\n"+
+
+"📚 MAIN SUBJECT\n"+
+subject+
+"\n\n"+
+
+"🔎 WHAT IS THIS MATERIAL ABOUT?\n\n"+
+introduction+
+".\n\n"+
+
+"━━━━━━━━━━━━━━━━━━━━\n\n"+
+
+"🎯 WHY IS THIS TOPIC STUDIED?\n\n"+
+
+"This topic is studied because it builds an important foundation in "+
+subject+
+". Understanding these concepts helps students solve problems, understand practical applications and learn advanced topics related to the subject.\n\n"+
+
+"🧠 WHAT SHOULD YOU FOCUS ON?\n\n"+
+
+"1. Understand the basic definitions.\n"+
+"2. Learn the important concepts.\n"+
+"3. Understand how the concepts work.\n"+
+"4. Study examples and applications.\n"+
+"5. Test yourself using the Quiz.\n\n"+
+
+"⭐ STUDYAI SUGGESTION\n\n"+
+
+"Do not simply memorize this PDF. Try to explain each major concept in your own words. After understanding it, generate AI Notes and take the Quiz.";
+
+showMaterialOutput(explanation);
+
+}
+
+
+/* =====================================================
+IMPORTANT CONCEPTS
+===================================================== */
+
+function findConcepts(){
+
+if(!pdfText){
+
+alert("Please upload a PDF first.");
+
+return;
+
+}
+
+let sentences=
+pdfText
+.split(/[.!?]+/)
+.map(x=>x.trim())
+.filter(x=>x.length>35);
+
+
+let important=
+sentences.filter(x=>
+/defined|refers to|method|algorithm|process|technique|used for|application|advantage|purpose|types|classification|consists|important|called|known as/i
+.test(x)
+);
+
+
+important=
+[...new Set(important)].slice(0,12);
+
+
+let result=
+"🔍 IMPORTANT CONCEPTS\n\n";
+
+if(important.length){
+
+important.forEach((x,i)=>{
+
+result+=
+(i+1)+
+". "+
+x+
+".\n\n";
+
+});
+
+}else{
+
+result+=
+"No clear concept definitions were detected. "+
+"Try using a text-based PDF.";
+
+}
+
+result+=
+
+"━━━━━━━━━━━━━━━━━━━━\n\n"+
+
+"🎯 REVISION TIP\n\n"+
+
+"These concepts were extracted from the actual uploaded material. Read them once, explain them in your own words and then attempt the Quiz.";
+
+showMaterialOutput(result);
+
+}
+
+
+/* =====================================================
+WHY STUDY
+===================================================== */
+
+function whyStudy(){
+
+if(!pdfText){
+
+alert("Please upload a PDF first.");
+
+return;
+
+}
+
+let subject=
+detectSubject();
+
+let result=
+
+"🎯 WHY SHOULD I STUDY THIS?\n\n"+
+
+"This material belongs mainly to "+
+subject+
+".\n\n"+
+
+"Studying it helps you understand the fundamental ideas behind the subject and prepares you for advanced concepts, practical problem solving and academic assessments.\n\n"+
+
+"💼 REAL-WORLD VALUE\n\n"+
+
+"The concepts can be connected to real-world technical applications. Understanding the theory first makes it easier to apply the knowledge when working with real datasets, software systems or technical problems.\n\n"+
+
+"🧠 FOR A STUDENT\n\n"+
+
+"Instead of memorizing the PDF, focus on three questions:\n\n"+
+
+"• What is the concept?\n"+
+"• How does it work?\n"+
+"• Where is it useful?\n\n"+
+
+"That is the purpose of learning this material.";
+
+showMaterialOutput(result);
+
+}
+
+
+/* =====================================================
+AUDIO
+===================================================== */
+
+function audioLearning(){
+
+if(!pdfText){
+
+alert("Please upload a PDF first.");
+
+return;
+
+}
+
+let subject=
+detectSubject();
+
+let speech=
+
+"Welcome to StudyAI. "+
+
+"Your uploaded material is related to "+
+subject+
+". "+
+
+"Start by understanding the basic concepts. "+
+
+"Focus on the definitions, important concepts, working process and applications. "+
+
+"After studying, use the AI notes and complete the quiz to test your understanding.";
+
+let utterance=
+new SpeechSynthesisUtterance(speech);
+
+utterance.rate=.9;
+
+speechSynthesis.cancel();
+
+speechSynthesis.speak(utterance);
+
+}
+
+
+/* =====================================================
+AI NOTES
+===================================================== */
+
+function generateNotes(){
+
+if(!pdfText){
+
+alert("Please upload a PDF first.");
+
+return;
+
+}
+
+let subject=
+detectSubject();
+
+let sentences=
+pdfText
+.split(/[.!?]+/)
+.map(x=>x.trim())
+.filter(x=>x.length>40)
+.slice(0,18);
+
+
+let notes=
+
+"🧠 AI-GENERATED STUDY NOTES\n\n"+
+
+"Subject: "+
+subject+
+"\n"+
+"Material: "+
+pdfName+
+"\n\n"+
+
+"━━━━━━━━━━━━━━━━━━━━\n"+
+"OVERVIEW\n"+
+"━━━━━━━━━━━━━━━━━━━━\n\n"+
+
+"This material covers important concepts related to "+
+subject+
+". The following points were generated from your uploaded study material.\n\n"+
+
+"━━━━━━━━━━━━━━━━━━━━\n"+
+"IMPORTANT NOTES\n"+
+"━━━━━━━━━━━━━━━━━━━━\n\n"+
+
+sentences.map((x,i)=>
+"• "+x+"."
+).join("\n\n")+
+
+"\n\n━━━━━━━━━━━━━━━━━━━━\n"+
+"REVISION CHECKLIST\n"+
+"━━━━━━━━━━━━━━━━━━━━\n\n"+
+
+"✓ Understand the definitions\n"+
+"✓ Learn the important concepts\n"+
+"✓ Understand the process or working\n"+
+"✓ Study examples\n"+
+"✓ Review applications\n"+
+"✓ Take the Quiz\n";
+
+document.getElementById("notesOutput").innerText=
+notes;
+
+}
+
+
+/* =====================================================
+COPY NOTES
+===================================================== */
+
+function copyNotes(){
+
+navigator.clipboard.writeText(
+document.getElementById("notesOutput").innerText
+);
+
+alert("Notes copied!");
+
+}
+
+
+/* =====================================================
+SAVE NOTES
+===================================================== */
+
+function downloadNotes(){
+
+let text=
+document.getElementById("notesOutput").innerText;
+
+let blob=
+new Blob([text],{type:"text/plain"});
+
+let url=
+URL.createObjectURL(blob);
+
+let a=
+document.createElement("a");
+
+a.href=url;
+
+a.download="StudyAI_Notes.txt";
+
+a.click();
+
+URL.revokeObjectURL(url);
+
+}
+
+
+/* =====================================================
+QUIZ
+===================================================== */
+
+function generateQuiz(){
+
+if(!pdfText){
+
+alert("Please upload a PDF first.");
+
+return;
+
+}
+
+let sentences=
+pdfText
+.split(/[.!?]+/)
+.map(x=>x.trim())
+.filter(x=>x.length>45)
+.slice(0,5);
+
+
+quizQuestions=[];
+
+
+sentences.forEach((sentence,index)=>{
+
+quizQuestions.push({
+
+question:
+"Which statement is directly related to the uploaded study material?\n\n"+
+sentence.substring(0,180),
+
+options:[
+
+sentence.substring(0,100),
+
+"An unrelated concept",
+
+"A completely different topic",
+
+"None of these"
+
+],
+
+answer:0
+
+});
+
+});
+
+
+if(quizQuestions.length<3){
+
+quizQuestions=[
+
+{
+question:"What is the main purpose of studying the uploaded material?",
+options:[
+"To understand the concepts",
+"To skip the topic",
+"To memorize page numbers",
+"None"
+],
+answer:0
+},
+
+{
+question:"What improves understanding of a technical topic?",
+options:[
+"Understanding concepts and examples",
+"Skipping revision",
+"Only memorizing",
+"None"
+],
+answer:0
+},
+
+{
+question:"What should a student do after studying?",
+options:[
+"Test their understanding",
+"Forget the topic",
+"Skip revision",
+"Stop studying"
+],
+answer:0
+}
+
+];
+
+}
+
+
+let html="";
+
+
+quizQuestions.forEach((q,i)=>{
+
+html+=`
+
+<div class="question">
+
+<h3>
+${i+1}. ${q.question}
+</h3>
+
+${q.options.map((option,j)=>`
+
+<label class="option">
+
+<input type="radio"
+name="question${i}"
+value="${j}">
+
+${option}
+
+</label>
+
+`).join("")}
+
+</div>
+
+`;
+
+});
+
+
+html+=`
+
+<button class="btn green"
+onclick="submitQuiz()">
+
+Submit Quiz
+
+</button>
+
+<div id="quizResult"></div>
+
+`;
+
+
+document.getElementById("quizArea").innerHTML=
+html;
+
+}
+
+
+/* =====================================================
+SUBMIT QUIZ
+===================================================== */
+
+function submitQuiz(){
+
+let score=0;
+
+
+quizQuestions.forEach((q,i)=>{
+
+let selected=
+document.querySelector(
+`input[name="question${i}"]:checked`
+);
+
+
+if(
+selected &&
+Number(selected.value)===q.answer
+){
+
+score++;
+
+}
+
+});
+
+
+let percentage=
+Math.round(
+(score/quizQuestions.length)*100
+);
+
+
+quizCount++;
+
+totalScore+=percentage;
+
+
+document.getElementById("quizResult").innerHTML=`
+
+<div class="result">
+
+<h2>🎉 Quiz Completed!</h2>
+
+<br>
+
+<h3>
+Score: ${score}/${quizQuestions.length}
+</h3>
+
+<p>
+Accuracy: ${percentage}%
+</p>
+
+<br>
+
+<p>
+
+${
+percentage>=80
+?"🔥 Excellent! Keep it up."
+:
+percentage>=60
+?"👍 Good job. Revise the incorrect areas."
+:
+"📚 Review your AI Notes and try again."
+}
+
+</p>
+
+</div>
+
+`;
+
+
+updateAll();
+
+}
+
+
+/* =====================================================
+CHATBOT
+===================================================== */
+
+function sendChat(){
+
+let input=
+document.getElementById("chatInput");
+
+let text=
+input.value.trim();
+
+if(!text)return;
+
+
+let chat=
+document.getElementById("chatBody");
+
+
+chat.innerHTML+=`
+
+<div class="message user">
+${text}
+</div>
+
+`;
+
+
+input.value="";
+
+
+let answer="";
+
+
+if(text.toLowerCase().includes("quiz")){
+
+answer=
+"Go to the Quiz section after uploading your study material. The quiz will be generated from the uploaded PDF.";
+
+}
+
+else if(text.toLowerCase().includes("notes")){
+
+answer=
+"Upload your PDF in Study Material, then open AI Notes and click Generate AI Notes.";
+
+}
+
+else if(text.toLowerCase().includes("why")){
+
+answer=
+"StudyAI can explain why your uploaded topic is important, what it teaches and how it can be applied.";
+
+}
+
+else if(text.toLowerCase().includes("study")){
+
+answer=
+"Try studying for at least 30–60 focused minutes. After reading your material, use AI Notes and then complete the quiz.";
+
+}
+
+else{
+
+answer=
+"I can help you understand your study material, explain concepts, revise notes, prepare for quizzes and suggest what to study next.";
+
+}
+
+
+setTimeout(()=>{
+
+chat.innerHTML+=`
+
+<div class="message bot">
+${answer}
+</div>
+
+`;
+
+chat.scrollTop=
+chat.scrollHeight;
+
+},400);
+
+}
+
+
+/* =====================================================
+TIME
+===================================================== */
+
+function formatTime(minutes){
+
+let hours=
+Math.floor(minutes/60);
+
+let mins=
+minutes%60;
+
+return hours+"h "+mins+"m";
+
+}
+
+
+/* =====================================================
+UPDATE EVERYTHING
+===================================================== */
+
+function updateAll(){
+
+/* DASHBOARD */
+
+document.getElementById("dashMaterials").innerText=
+materialCount;
+
+document.getElementById("dashHours").innerText=
+formatTime(studyMinutes);
+
+document.getElementById("dashQuiz").innerText=
+quizCount;
+
+document.getElementById("dashStreak").innerText=
+streak+" Day"+(streak===1?"":"s");
+
+document.getElementById("highestTime").innerText=
+formatTime(highestMinutes);
+
+document.getElementById("todayTime").innerText=
+formatTime(todayMinutes);
+
+
+/* PROGRESS */
+
+document.getElementById("progressHours").innerText=
+formatTime(studyMinutes);
+
+document.getElementById("progressStreak").innerText=
+streak+" Day"+(streak===1?"":"s");
+
+
+let average=
+quizCount
+?
+Math.round(totalScore/quizCount)
+:0;
+
+
+document.getElementById("progressAccuracy").innerText=
+average+"%";
+
+
+/* SUBJECT */
+
+let subject=
+pdfText
+?detectSubject()
+:"Getting Started";
+
+
+document.getElementById("strongSubject").innerText=
+subject;
+
+
+/* SUBJECT PROGRESS */
+
+if(pdfText){
+
+let progress=
+average>0
+?average
+:35;
+
+document.getElementById("subjectProgress").innerHTML=
+
+`
+
+<div class="progress-item">
+
+<div class="progress-title">
+
+<span>📚 ${subject}</span>
+
+<span>${progress}%</span>
+
+</div>
+
+<div class="bar">
+
+<div class="fill"
+style="width:${progress}%">
+</div>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+
+/* WEEKLY */
+
+for(let i=0;i<7;i++){
+
+document.getElementById("day"+i).innerText="0m";
+
+}
+
+let day=
+new Date().getDay();
+
+let index=
+day===0?6:day-1;
+
+document.getElementById("day"+index).innerText=
+formatTime(todayMinutes);
+
+
+/* INSIGHTS */
+
+if(average>=80){
+
+document.getElementById("improvement").innerText=
+"Excellent quiz performance. Your understanding is improving well.";
+
+}
+else if(average>=60){
+
+document.getElementById("improvement").innerText=
+"Good progress. Revise the questions you answered incorrectly.";
+
+}
+else if(quizCount>0){
+
+document.getElementById("improvement").innerText=
+"Your score shows that some concepts need revision. Use AI Notes before trying again.";
+
+}
+
+
+if(studyMinutes>=120){
+
+document.getElementById("nextGoal").innerText=
+"🎉 You achieved your 2-hour daily goal. Keep your streak going.";
+
+}
+else{
+
+document.getElementById("nextGoal").innerText=
+"Study for "+
+formatTime(120-studyMinutes)+
+" more to reach your daily goal.";
+
+}
+
+
+if(streak>=3){
+
+document.getElementById("consistency").innerText=
+"🔥 Excellent consistency! You have maintained a "+
+streak+
+" day study streak.";
+
+}
+else{
+
+document.getElementById("consistency").innerText=
+"Keep studying every day to build your streak.";
+
+}
+
+
+if(materialCount===0){
+
+document.getElementById("progressInsight").innerText=
+"Upload your first study material to begin AI-powered learning analysis.";
+
+document.getElementById("dashboardRecommendation").innerText=
+"Upload your study material to let StudyAI understand your learning content and recommend what you should study next.";
+
+}
+else if(quizCount===0){
+
+document.getElementById("progressInsight").innerText=
+"Your material is ready. Generate AI Notes and complete a quiz to measure your understanding.";
+
+document.getElementById("dashboardRecommendation").innerText=
+"You have uploaded study material. Start with AI Notes, then complete the Quiz to test your understanding.";
+
+}
+else if(average<70){
+
+document.getElementById("progressInsight").innerText=
+"Your quiz accuracy is below 70%. Revise the important concepts from your material.";
+
+document.getElementById("dashboardRecommendation").innerText=
+"Your recent quiz shows that some concepts need revision. Review AI Notes and Important Concepts.";
+
+}
+else{
+
+document.getElementById("progressInsight").innerText=
+"Great learning performance. Continue studying and maintain your streak.";
+
+document.getElementById("dashboardRecommendation").innerText=
+"Excellent progress! Continue revising your material and maintain your study streak.";
+
+}
+
+
+/* CONTINUE */
+
+if(pdfName){
+
+document.getElementById("continueTitle").innerText=
+pdfName;
+
+document.getElementById("continueDescription").innerText=
+"Your material is processed and ready for learning.";
+
+}
+
+}
+
+
+/* =====================================================
+STUDY TIMER
+===================================================== */
+
+setInterval(function(){
+
+studyMinutes++;
+
+todayMinutes++;
+
+
+if(todayMinutes>highestMinutes){
+
+highestMinutes=todayMinutes;
+
+}
+
+
+updateAll();
+
+},60000);
+
+
+/* INITIAL */
+
+updateAll();
+
+</script>
+
+</body>
+</html>

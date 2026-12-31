@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyAI - Student Learning Hub</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Inter,Arial,sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    color:#172033;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:245px;
+    height:100vh;
+    background:#111827;
+    color:white;
+    padding:25px 18px;
+    z-index:10;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:800;
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.logo span{
+    color:#818cf8;
+}
+
+.nav-title{
+    color:#6b7280;
+    font-size:12px;
+    margin:20px 10px 8px;
+    text-transform:uppercase;
+}
+
+.sidebar a{
+    display:block;
+    padding:13px 15px;
+    margin:5px 0;
+    color:#cbd5e1;
+    text-decoration:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.sidebar a:hover,
+.sidebar a.active{
+    background:#4f46e5;
+    color:white;
+}
+
+/* MAIN */
+
+.main{
+    margin-left:245px;
+    padding:28px;
+}
+
+/* TOPBAR */
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:white;
+    padding:18px 22px;
+    border-radius:15px;
+    margin-bottom:25px;
+    box-shadow:0 4px 18px rgba(0,0,0,.05);
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.avatar{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#4f46e5;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+    font-size:18px;
+}
+
+.logout{
+    background:#ef4444;
+    border:0;
+    color:white;
+    padding:10px 17px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* WELCOME */
+
+.welcome{
+    background:linear-gradient(135deg,#4f46e5,#7c3aed);
+    color:white;
+    padding:30px;
+    border-radius:18px;
+    margin-bottom:25px;
+}
+
+.welcome h1{
+    margin-bottom:8px;
+}
+
+.welcome p{
+    opacity:.9;
+}
+
+/* STAT CARDS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-bottom:25px;
+}
+
+.stat{
+    background:white;
+    padding:22px;
+    border-radius:15px;
+    box-shadow:0 4px 18px rgba(0,0,0,.05);
+}
+
+.stat-icon{
+    font-size:27px;
+    margin-bottom:12px;
+}
+
+.stat h2{
+    font-size:26px;
+}
+
+.stat p{
+    color:#6b7280;
+    font-size:14px;
+    margin-top:5px;
+}
+
+/* GRID */
+
+.grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:20px;
+}
+
+/* CARDS */
+
+.panel{
+    background:white;
+    border-radius:16px;
+    padding:23px;
+    box-shadow:0 4px 18px rgba(0,0,0,.05);
+    margin-bottom:20px;
+}
+
+.panel-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.panel-header h2{
+    font-size:20px;
+}
+
+.small-btn{
+    background:#eef2ff;
+    color:#4f46e5;
+    border:0;
+    padding:9px 13px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* PROGRESS */
+
+.progress-item{
+    margin:18px 0;
+}
+
+.progress-top{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:7px;
+    font-size:14px;
+}
+
+.progress-bar{
+    height:9px;
+    background:#e5e7eb;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-fill{
+    height:100%;
+    background:#4f46e5;
+    border-radius:20px;
+}
+
+/* MATERIAL */
+
+.upload-box{
+    border:2px dashed #c7d2fe;
+    background:#f8faff;
+    padding:30px;
+    text-align:center;
+    border-radius:14px;
+    cursor:pointer;
+}
+
+.upload-box:hover{
+    background:#eef2ff;
+}
+
+.upload-box input{
+    display:none;
+}
+
+.material{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px;
+    border:1px solid #e5e7eb;
+    border-radius:10px;
+    margin-top:12px;
+}
+
+.material-info{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.pdf{
+    font-size:27px;
+}
+
+.material button{
+    border:0;
+    background:#4f46e5;
+    color:white;
+    padding:8px 12px;
+    border-radius:7px;
+    cursor:pointer;
+}
+
+/* AI */
+
+.ai-box{
+    background:linear-gradient(135deg,#eef2ff,#f5f3ff);
+    border:1px solid #ddd6fe;
+}
+
+.ai-input{
+    width:100%;
+    padding:14px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    margin-top:12px;
+    font-size:15px;
+}
+
+.ai-button{
+    margin-top:10px;
+    background:#4f46e5;
+    color:white;
+    border:0;
+    padding:12px 18px;
+    border-radius:9px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+#answer{
+    display:none;
+    margin-top:15px;
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    line-height:1.6;
+    white-space:pre-wrap;
+}
+
+/* QUIZ */
+
+.quiz-card{
+    border:1px solid #e5e7eb;
+    padding:17px;
+    border-radius:12px;
+    margin-top:12px;
+}
+
+.quiz-card h3{
+    margin-bottom:8px;
+}
+
+.quiz-btn{
+    margin-top:12px;
+    background:#111827;
+    color:white;
+    border:0;
+    padding:10px 14px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* RECOMMENDATION */
+
+.recommendation{
+    background:#fff7ed;
+    border-left:5px solid #f97316;
+    padding:17px;
+    border-radius:10px;
+    line-height:1.5;
+}
+
+/* NOTES */
+
+.notes{
+    background:#f8fafc;
+    padding:18px;
+    border-radius:10px;
+    line-height:1.6;
+}
+
+/* TIMER */
+
+.timer{
+    font-size:36px;
+    font-weight:bold;
+    text-align:center;
+    margin:15px 0;
+}
+
+.timer-buttons{
+    display:flex;
+    gap:8px;
+    justify-content:center;
+}
+
+.timer-buttons button{
+    border:0;
+    padding:9px 14px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.start{
+    background:#4f46e5;
+    color:white;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:700px){
+
+    .sidebar{
+        width:190px;
+    }
+
+    .main{
+        margin-left:190px;
+        padding:15px;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        🎓 Study<span>AI</span>
+    </div>
+
+    <div class="nav-title">Learning</div>
+
+    <a class="active" href="#dashboard">🏠 Dashboard</a>
+
+    <a href="#materials">📚 Study Materials</a>
+
+    <a href="#notes">📝 AI Notes</a>
+
+    <a href="#quiz">🧠 Quizzes</a>
+
+    <a href="#progress">📊 Progress</a>
+
+    <a href="#assistant">🤖 AI Assistant</a>
+
+    <div class="nav-title">Account</div>
+
+    <a href="#" onclick="logout()">🚪 Logout</a>
+
+</div>
+
+
+<!-- MAIN -->
+
+<div class="main">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div>
+            <strong>Student Learning Hub</strong>
+            <p style="color:#6b7280;font-size:13px;">
+                Your personalized study space
+            </p>
+        </div>
+
+        <div class="profile">
+
+            <div class="avatar" id="avatar">
+                S
+            </div>
+
+            <div>
+                <strong id="topName">Student</strong>
+                <p style="font-size:12px;color:#6b7280;">
+                    AI & Data Science
+                </p>
+            </div>
+
+            <button class="logout" onclick="logout()">
+                Logout
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- WELCOME -->
+
+    <section class="welcome">
+
+        <h1>
+            Welcome back, <span id="studentName">Student</span> 👋
+        </h1>
+
+        <p>
+            Your AI-powered personal learning assistant is ready.
+            Keep learning, testing and improving.
+        </p>
+
+    </section>
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+        <div class="stat">
+
+            <div class="stat-icon">⏱️</div>
+
+            <h2 id="studyHours">
+                0h
+            </h2>
+
+            <p>
+                Study time
+            </p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">📚</div>
+
+            <h2 id="materialCount">
+                0
+            </h2>
+
+            <p>
+                Study materials
+            </p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">🧠</div>
+
+            <h2 id="quizCount">
+                0
+            </h2>
+
+            <p>
+                Quizzes completed
+            </p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">🔥</div>
+
+            <h2 id="streak">
+                1
+            </h2>
+
+            <p>
+                Day streak
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="grid">
+
+        <!-- LEFT -->
+
+        <div>
+
+
+            <!-- PROGRESS -->
+
+            <section class="panel" id="progress">
+
+                <div class="panel-header">
+
+                    <h2>📊 Subject Progress</h2>
+
+                    <button
+                        class="small-btn"
+                        onclick="updateProgress()">
+                        Update
+                    </button>
+
+                </div>
+
+                <div class="progress-item">
+
+                    <div class="progress-top">
+                        <span>Python</span>
+                        <strong id="pythonScore">72%</strong>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div
+                            class="progress-fill"
+                            id="pythonBar"
+                            style="width:72%">
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="progress-item">
+
+                    <div class="progress-top">
+                        <span>DBMS</span>
+                        <strong id="dbmsScore">64%</strong>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div
+                            class="progress-fill"
+                            id="dbmsBar"
+                            style="width:64%">
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="progress-item">
+
+                    <div class="progress-top">
+                        <span>Data Science</span>
+                        <strong>81%</strong>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div
+                            class="progress-fill"
+                            style="width:81%">
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- STUDY MATERIALS -->
+
+            <section class="panel" id="materials">
+
+                <div class="panel-header">
+
+                    <h2>📚 Study Materials</h2>
+
+                </div>
+
+                <label class="upload-box">
+
+                    <input
+                        type="file"
+                        id="pdfUpload"
+                        accept=".pdf"
+                        onchange="uploadPDF()">
+
+                    <div style="font-size:35px;">
+                        📄
+                    </div>
+
+                    <h3>
+                        Upload your PDF
+                    </h3>
+
+                    <p style="color:#6b7280;margin-top:7px;">
+                        Store your study material here
+                    </p>
+
+                </label>
+
+                <div id="materialsList">
+
+                    <p style="color:#9ca3af;margin-top:15px;">
+                        No materials uploaded yet.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- NOTES -->
+
+            <section class="panel" id="notes">
+
+                <div class="panel-header">
+
+                    <h2>📝 AI Generated Notes</h2>
+
+                    <button
+                        class="small-btn"
+                        onclick="generateNotes()">
+                        ✨ Generate
+                    </button>
+
+                </div>
+
+                <div class="notes" id="notesArea">
+
+                    <strong>
+                        Your AI notes will appear here.
+                    </strong>
+
+                    <p style="margin-top:8px;color:#6b7280;">
+                        Upload a study material and use AI
+                        to generate simplified notes.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- QUIZ -->
+
+            <section class="panel" id="quiz">
+
+                <div class="panel-header">
+
+                    <h2>🧠 Smart Quizzes</h2>
+
+                    <button
+                        class="small-btn"
+                        onclick="generateQuiz()">
+                        ✨ Generate Quiz
+                    </button>
+
+                </div>
+
+                <div id="quizArea">
+
+                    <div class="quiz-card">
+
+                        <h3>
+                            Ready to test yourself?
+                        </h3>
+
+                        <p style="color:#6b7280;">
+                            AI-generated quizzes will be based
+                            on your study topics.
+                        </p>
+
+                        <button
+                            class="quiz-btn"
+                            onclick="generateQuiz()">
+                            Generate Quiz
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- AI ASSISTANT -->
+
+            <section class="panel ai-box" id="assistant">
+
+                <div class="panel-header">
+
+                    <h2>
+                        🤖 StudyAI Assistant
+                    </h2>
+                </div>
+
+                <p style="color:#6b7280;">
+                    Ask questions, understand difficult topics,
+                    or get personalized study help.
+                </p>
+
+                <input
+                    type="text"
+                    id="question"
+                    class="ai-input"
+                    placeholder="Ask StudyAI anything...">
+
+                <button
+                    class="ai-button"
+                    onclick="askAI()">
+                    Ask StudyAI
+                </button>
+
+                <div id="answer"></div>
+
+            </section>
+
+        </div>
+
+
+        <!-- RIGHT -->
+
+        <div>
+
+
+            <!-- TIMER -->
+
+            <section class="panel">
+
+                <h2>
+                    ⏱️ Study Timer
+                </h2>
+
+                <div class="timer" id="timer">
+                    00:00:00
+                </div>
+
+                <div class="timer-buttons">
+
+                    <button
+                        class="start"
+                        onclick="startTimer()">
+                        Start
+                    </button>
+
+                    <button
+                        onclick="stopTimer()">
+                        Stop
+                    </button>
+
+                    <button
+                        onclick="resetTimer()">
+                        Reset
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- AI RECOMMENDATION -->
+
+            <section class="panel">
+
+                <h2 style="margin-bottom:15px;">
+                    💡 AI Recommendation
+                </h2>
+
+                <div class="recommendation">
+
+                    <strong>
+                        Focus on DBMS today.
+                    </strong>
+
+                    <p style="margin-top:8px;">
+                        Your current DBMS progress is lower
+                        than your other subjects. Try studying
+                        normalization for 30 minutes and then
+                        take a quiz.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- QUICK ACTIONS -->
+
+            <section class="panel">
+
+                <h2 style="margin-bottom:15px;">
+                    ⚡ Quick Actions
+                </h2>
+
+                <button
+                    class="ai-button"
+                    onclick="document.getElementById('materials').scrollIntoView()">
+                    📚 Add Material
+                </button>
+
+                <button
+                    class="ai-button"
+                    onclick="document.getElementById('notes').scrollIntoView()">
+                    📝 Create Notes
+                </button>
+
+                <button
+                    class="ai-button"
+                    onclick="document.getElementById('quiz').scrollIntoView()">
+                    🧠 Take Quiz
+                </button>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* ==========================
+   USER PROFILE
+========================== */
+
+const username =
+    localStorage.getItem("studyAIUser") || "Student";
+
+document.getElementById("studentName").textContent = username;
+document.getElementById("topName").textContent = username;
+
+document.getElementById("avatar").textContent =
+    username.charAt(0).toUpperCase();
+
+
+/* ==========================
+   LOGOUT
+========================== */
+
+function logout(){
+
+    localStorage.removeItem("studyAIUser");
+
+    window.location.href = "index.html";
+
+}
+
+
+/* ==========================
+   PDF STORAGE
+========================== */
+
+let materials =
+    JSON.parse(localStorage.getItem("studyMaterials") || "[]");
+
+function uploadPDF(){
+
+    const input =
+        document.getElementById("pdfUpload");
+
+    if(!input.files.length){
+        return;
+    }
+
+    const file = input.files[0];
+
+    if(file.type !== "application/pdf"){
+        alert("Please select a PDF file.");
+        return;
+    }
+
+    materials.push({
+        name:file.name,
+        size:file.size,
+        date:new Date().toLocaleDateString()
+    });
+
+    localStorage.setItem(
+        "studyMaterials",
+        JSON.stringify(materials)
+    );
+
+    renderMaterials();
+
+}
+
+
+function renderMaterials(){
+
+    const list =
+        document.getElementById("materialsList");
+
+    document.getElementById("materialCount")
+        .textContent = materials.length;
+
+    if(materials.length === 0){
+
+        list.innerHTML =
+            `<p style="color:#9ca3af;margin-top:15px;">
+                No materials uploaded yet.
+            </p>`;
+
+        return;
+    }
+
+    list.innerHTML = "";
+
+    materials.forEach((material,index)=>{
+
+        list.innerHTML += `
+
+            <div class="material">
+
+                <div class="material-info">
+
+                    <div class="pdf">📄</div>
+
+                    <div>
+
+                        <strong>
+                            ${material.name}
+                        </strong>
+
+                        <p style="font-size:12px;color:#9ca3af;">
+                            Added ${material.date}
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <button onclick="deleteMaterial(${index})">
+                    Delete
+                </button>
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+
+function deleteMaterial(index){
+
+    materials.splice(index,1);
+
+    localStorage.setItem(
+        "studyMaterials",
+        JSON.stringify(materials)
+    );
+
+    renderMaterials();
+
+}
+
+
+/* ==========================
+   STUDY TIMER
+========================== */
+
+let seconds = 0;
+let timerInterval = null;
+
+function updateTimer(){
+
+    seconds++;
+
+    const hrs =
+        Math.floor(seconds / 3600);
+
+    const mins =
+        Math.floor((seconds % 3600) / 60);
+
+    const secs =
+        seconds % 60;
+
+    document.getElementById("timer")
+        .textContent =
+        String(hrs).padStart(2,"0") + ":" +
+        String(mins).padStart(2,"0") + ":" +
+        String(secs).padStart(2,"0");
+
+}
+
+
+function startTimer(){
+
+    if(timerInterval) return;
+
+    timerInterval =
+        setInterval(updateTimer,1000);
+
+}
+
+
+function stopTimer(){
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+}
+
+
+function resetTimer(){
+
+    stopTimer();
+
+    seconds = 0;
+
+    document.getElementById("timer")
+        .textContent = "00:00:00";
+
+}
+
+
+/* ==========================
+   QUIZ COUNT
+========================== */
+
+let quizCount =
+    Number(localStorage.getItem("quizCount") || 0);
+
+document.getElementById("quizCount")
+    .textContent = quizCount;
+
+
+/* ==========================
+   QUIZ DEMO
+========================== */
+
+function generateQuiz(){
+
+    const quizArea =
+        document.getElementById("quizArea");
+
+    quizArea.innerHTML = `
+
+        <div class="quiz-card">
+
+            <h3>
+                🧠 Quick AI Study Quiz
+            </h3>
+
+            <p>
+                What is the main purpose of
+                Artificial Intelligence?
+            </p>
+
+            <button
+                class="quiz-btn"
+                onclick="quizAnswer(true)">
+                A. Make systems perform
+                intelligent tasks
+            </button>
+
+            <br>
+
+            <button
+                class="quiz-btn"
+                onclick="quizAnswer(false)">
+                B. Only store files
+            </button>
+
+            <br>
+
+            <button
+                class="quiz-btn"
+                onclick="quizAnswer(false)">
+                C. Only design websites
+            </button>
+
+        </div>
+
+    `;
+
+}
+
+
+function quizAnswer(correct){
+
+    if(correct){
+
+        alert("Correct! 🎉");
+
+        quizCount++;
+
+        localStorage.setItem(
+            "quizCount",
+            quizCount
+        );
+
+        document.getElementById("quizCount")
+            .textContent = quizCount;
+
+    }else{
+
+        alert("Not quite. Try again! 💪");
+
+    }
+
+}
+
+
+/* ==========================
+   AI NOTES
+========================== */
+
+function generateNotes(){
+
+    const notes =
+        document.getElementById("notesArea");
+
+    notes.innerHTML = `
+
+        <h3>✨ Study Notes</h3>
+
+        <p style="margin-top:10px;">
+            StudyAI can turn your study material
+            into simplified learning notes.
+        </p>
+
+        <ul style="margin-top:12px;margin-left:20px;line-height:2;">
+
+            <li>Important concepts</li>
+
+            <li>Key definitions</li>
+
+            <li>Exam-focused points</li>
+
+            <li>Quick revision summary</li>
+
+            <li>Possible questions</li>
+
+        </ul>
+
+        <p style="margin-top:12px;color:#4f46e5;">
+            🤖 Connect this section to Gemini
+            for automatic notes generation.
+        </p>
+
+    `;
+
+}
+
+
+/* ==========================
+   AI ASSISTANT
+========================== */
+
+async function askAI(){
+
+    const question =
+        document.getElementById("question")
+            .value.trim();
+
+    const answer =
+        document.getElementById("answer");
+
+    if(!question){
+
+        answer.style.display = "block";
+
+        answer.textContent =
+            "Please enter a question.";
+
+        return;
+
+    }
+
+    answer.style.display = "block";
+
+    answer.textContent =
+        "🤖 StudyAI is thinking...";
+
+    try{
+
+        const response =
+            await fetch("/api/chat",{
+
+                method:"POST",
+
+                headers:{
+                    "Content-Type":
+                        "application/json"
+                },
+
+                body:JSON.stringify({
+                    question:question
+                })
+
+            });
+
+        const data =
+            await response.json();
+
+        if(data.answer){
+
+            answer.textContent =
+                data.answer;
+
+        }else{
+
+            answer.textContent =
+                "StudyAI could not answer.";
+
+        }
+
+    }catch(error){
+
+        console.error(error);
+
+        answer.textContent =
+            "Unable to connect to StudyAI.";
+
+    }
+
+}
+
+
+/* ENTER KEY */
+
+document
+    .getElementById("question")
+    .addEventListener("keydown",function(event){
+
+        if(event.key === "Enter"){
+
+            askAI();
+
+        }
+
+    });
+
+
+/* INITIALIZE */
+
+renderMaterials();
+
+</script>
+
+</body>
+</html>
